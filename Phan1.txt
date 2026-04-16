@@ -1,0 +1,14 @@
+Phần 1 - Phân tích & Đề xuất đa giải pháp
+Để mang dữ liệu xuyên suốt 3 trang HTML mà chưa lưu ngay vào Database, chúng ta có 2 luồng tư duy chính:
+
+Giải pháp 1: Dùng thẻ <input type="hidden"> (Lưu data ở Client)
+
+Cơ chế: Ở Bước 1, người dùng nhập Thông tin cá nhân rồi bấm Tiếp. Server nhận data, nhưng thay vì lưu DB, nó nhồi data này vào các thẻ <input type="hidden"> trên giao diện HTML của Bước 2. Tương tự, khi ở Bước 2 bấm Tiếp, Server nhồi cả data Bước 1 và Bước 2 vào HTML của Bước 3.
+
+Bản chất: Đẩy cục dữ liệu chạy qua chạy lại giữa Trình duyệt (Client) và Máy chủ (Server).
+
+Giải pháp 2: Dùng Annotation @SessionAttributes của Spring (Lưu data ở Server)
+
+Cơ chế: Khai báo một Object (ví dụ: ShopRegistrationForm) và gắn @SessionAttributes("shopForm") lên Controller. Khi người dùng nhập Bước 1, Spring tự động cất Object này vào Session (bộ nhớ tạm của Server). Sang Bước 2 và Bước 3, Server chỉ việc lôi Object từ Session ra để cập nhật thêm thông tin.
+
+Bản chất: Dữ liệu nằm im trên Server, Client chỉ giữ một chìa khóa (Session ID) để nhận diện.
